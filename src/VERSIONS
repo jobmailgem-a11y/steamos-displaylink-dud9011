@@ -1,20 +1,14 @@
-DisplayLink driver package: 6.3.0-48
+DisplayLink driver package: 6.4.0-22
   source: manual download (EULA click-through), https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu
-  original file: displaylink-driver-6.3.0-48.zip, sha256=7269856c7527060c513215ce1b5a36fef074d8e89cab89bcab13df342acce098
-  used from it: x64-ubuntu-1604/DisplayLinkManager, x64-ubuntu-1604/libusb-1.0.so.0.3.0, *.spkg firmware, LICENSE
-  repackaged as: displaylink-6.3.0-48.tar.gz
+  original file: DisplayLink USB Graphics Software for Ubuntu6.4-EXE.zip
+  sha256: 7e1a81d2194a40b20de704cb3846d66cbfb1e7837e30de23455729ba14f0296d
+  contains: run/displaylink-driver-6.4.0-22.run (makeself), release notes txt
+  used from it (extracted with --noexec --keep, NOT installed):
+    DisplayLinkManager, libusb-1.0.so.0.6.0, *.spkg firmware, evdi.tar.gz
+  staged as: flat files in ../vendor/ (see .gitignore) - no repackaging
 
-evdi: 1.14.15 (vendor-bundled inside the DisplayLink 6.3.0-48 package, NOT the
-       independently-fetched upstream v1.14.16 - see deviation note below)
-  repackaged as: evdi-vendor-1.14.15.tar.gz (module/ + library/ source dirs)
-
-DEVIATION from spec section 4.2: the task doc implies fetching evdi from
-upstream (AUR/GitHub). We initially fetched upstream v1.14.16
-(github.com/DisplayLink/evdi tag v1.14.16), but inspecting the DisplayLink
-6.3.0-48 package showed it bundles its own evdi source at v1.14.15 - one
-patch version behind. Since DisplayLinkManager is a closed-source binary
-built and validated against that exact evdi/libevdi version, building against
-the vendor-bundled source instead of independently-fetched upstream
-eliminates any risk of an ABI/protocol mismatch between evdi.ko/libevdi.so
-and the DisplayLinkManager daemon. The version gap is a single patch release,
-so nothing meaningful is lost. The upstream 1.14.16 tarball was discarded.
+evdi: vendor-bundled inside the DisplayLink 6.4.0-22 package (evdi.tar.gz), used as-is
+  Rationale: DisplayLinkManager is a closed-source binary built and validated
+  against that exact evdi/libevdi version. Building against the vendor-bundled
+  sources instead of independently-fetched upstream evdi eliminates any risk of
+  an ABI/protocol mismatch between evdi.ko/libevdi.so and the daemon.
