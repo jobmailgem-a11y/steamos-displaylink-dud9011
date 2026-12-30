@@ -6,7 +6,6 @@ Wants=network-online.target
 Before=displaylink.service
 
 [Service]
-TimeoutStartSec=0
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/home/deck/displaylink-build/repair.sh

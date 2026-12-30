@@ -36,7 +36,3 @@ RUN curl -fL --retry 5 -o /tmp/headers.pkg.tar.zst \
  && sed -i "s|^#define UTS_RELEASE.*|#define UTS_RELEASE \"$KVER\"|" "$HDR/build/include/generated/utsrelease.h" \
  && echo "KVER=$KVER HDR=$HDR"
 
-RUN git clone --depth 1 https://github.com/DisplayLink/evdi.git /src/evdi \
- && cd /src/evdi/module \
- && make KVER=$(uname -r) CONFIG_GCC_PLUGINS= -j$(nproc) \
- && ls -la /src/evdi/module/evdi.ko
